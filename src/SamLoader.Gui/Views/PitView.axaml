@@ -1,0 +1,77 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:res="using:SamLoader.Gui.Resources"
+             xmlns:vm="using:SamLoader.Gui.ViewModels"
+             x:Class="SamLoader.Gui.Views.PitView"
+             x:DataType="vm:PitViewModel">
+  <!-- Expert page. A plain table: header row + rows with the same fixed columns, scrolls sideways if needed. -->
+  <UserControl.Styles>
+    <Style Selector="Grid.pitRow > TextBlock">
+      <Setter Property="TextWrapping" Value="NoWrap" />
+      <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Grid.pitHeader > TextBlock">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+      <Setter Property="TextWrapping" Value="NoWrap" />
+    </Style>
+  </UserControl.Styles>
+
+  <DockPanel Margin="{DynamicResource PagePadding}">
+    <StackPanel DockPanel.Dock="Top" Spacing="12" Margin="0,0,0,14">
+      <TextBlock Classes="largeTitle" Text="{x:Static res:Strings.NavPit}" />
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button Content="{x:Static res:Strings.PitOpen}" Command="{Binding OpenFileCommand}" />
+        <Button Content="{x:Static res:Strings.PitSaveAs}" Command="{Binding SaveRawCommand}" />
+        <Button Content="{x:Static res:Strings.PitExportText}" Command="{Binding ExportTextCommand}" />
+        <Button Content="{x:Static res:Strings.PitUseForFlash}" Command="{Binding UseForFlashCommand}" />
+        <TextBox Text="{Binding Filter}" PlaceholderText="{x:Static res:Strings.PitFilter}" Width="220" />
+      </StackPanel>
+      <TextBlock Classes="caption" Text="{Binding Header}" />
+    </StackPanel>
+
+    <Border Classes="card" Padding="0">
+      <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+        <DockPanel Width="1200" HorizontalAlignment="Left">
+          <Grid DockPanel.Dock="Top" Classes="pitHeader" Margin="16,12,16,8"
+                ColumnDefinitions="40,150,60,70,90,100,90,90,150,110,*" ColumnSpacing="8">
+            <TextBlock Text="#" />
+            <TextBlock Grid.Column="1" Text="{x:Static res:Strings.PitColPartition}" />
+            <TextBlock Grid.Column="2" Text="ID" />
+            <TextBlock Grid.Column="3" Text="{x:Static res:Strings.PitColType}" />
+            <TextBlock Grid.Column="4" Text="{x:Static res:Strings.PitColStorage}" />
+            <TextBlock Grid.Column="5" Text="{x:Static res:Strings.PitColStartBlock}" />
+            <TextBlock Grid.Column="6" Text="{x:Static res:Strings.PitColBlocks}" />
+            <TextBlock Grid.Column="7" Text="{x:Static res:Strings.PitColSize}" />
+            <TextBlock Grid.Column="8" Text="{x:Static res:Strings.PitColFlashFile}" />
+            <TextBlock Grid.Column="9" Text="{x:Static res:Strings.PitColFotaFile}" />
+            <TextBlock Grid.Column="10" Text="{x:Static res:Strings.PitColAttributes}" />
+          </Grid>
+          <Border DockPanel.Dock="Top" Height="1" Background="{DynamicResource SeparatorBrush}" />
+          <ListBox Classes="rows" ItemsSource="{Binding Entries}" Margin="4">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:PitEntryRow">
+                <Grid Classes="pitRow" Margin="12,5" ColumnDefinitions="40,150,60,70,90,100,90,90,150,110,*" ColumnSpacing="8">
+                  <TextBlock Classes="caption" Text="{Binding Index}" />
+                  <TextBlock Grid.Column="1" FontWeight="SemiBold" Text="{Binding Name}" ToolTip.Tip="{Binding Name}" />
+                  <TextBlock Grid.Column="2" Text="{Binding Id}" />
+                  <TextBlock Grid.Column="3" Text="{Binding Binary}" />
+                  <TextBlock Grid.Column="4" Text="{Binding Device}" />
+                  <TextBlock Grid.Column="5" Text="{Binding StartBlock}" />
+                  <TextBlock Grid.Column="6" Text="{Binding BlockCount}" />
+                  <TextBlock Grid.Column="7" Text="{Binding Size}" />
+                  <TextBlock Grid.Column="8" Classes="mono" Text="{Binding FlashFilename}" ToolTip.Tip="{Binding FlashFilename}" />
+                  <TextBlock Grid.Column="9" Classes="mono" Text="{Binding FotaFilename}" />
+                  <TextBlock Grid.Column="10" Classes="caption" Text="{Binding Attributes}" ToolTip.Tip="{Binding Attributes}" />
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </DockPanel>
+      </ScrollViewer>
+    </Border>
+  </DockPanel>
+</UserControl>

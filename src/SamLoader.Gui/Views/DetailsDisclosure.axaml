@@ -1,0 +1,27 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:res="using:SamLoader.Gui.Resources"
+             xmlns:views="using:SamLoader.Gui.Views"
+             x:Class="SamLoader.Gui.Views.DetailsDisclosure"
+             x:DataType="views:DetailsDisclosure">
+  <!-- "Show details": a quiet text toggle, the technical text below it, selectable for support. -->
+  <StackPanel Spacing="6">
+    <ToggleButton x:Name="Toggle" Classes="disclosure" HorizontalAlignment="Left"
+                  AutomationProperties.Name="{x:Static res:Strings.ShowDetails}">
+      <StackPanel Orientation="Horizontal" Spacing="4">
+        <Path Classes="icon" Data="{StaticResource IconChevron}" Width="14" Height="14" Stretch="Uniform"
+              RenderTransformOrigin="50%,50%">
+          <Path.RenderTransform>
+            <RotateTransform Angle="{Binding #Toggle.IsChecked, Converter={x:Static views:DetailsDisclosure.ChevronAngle}}" />
+          </Path.RenderTransform>
+        </Path>
+        <TextBlock Classes="secondary" Text="{x:Static res:Strings.ShowDetails}" VerticalAlignment="Center" />
+      </StackPanel>
+    </ToggleButton>
+    <Border IsVisible="{Binding #Toggle.IsChecked}" Background="{DynamicResource SelectionBrush}"
+            CornerRadius="{DynamicResource RadiusS}" Padding="10,8">
+      <SelectableTextBlock Classes="caption" FontFamily="{StaticResource MonoFont}" TextWrapping="Wrap"
+                           Text="{Binding $parent[views:DetailsDisclosure].Text}" />
+    </Border>
+  </StackPanel>
+</UserControl>

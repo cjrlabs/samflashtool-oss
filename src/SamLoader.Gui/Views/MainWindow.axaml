@@ -1,0 +1,189 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:SamLoader.Gui.ViewModels"
+        xmlns:v="using:SamLoader.Gui.Views"
+        xmlns:res="using:SamLoader.Gui.Resources"
+        x:Class="SamLoader.Gui.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="{Binding Title}"
+        Icon="avares://SamFlashTool/Assets/app.ico"
+        Width="1240" Height="860" MinWidth="960" MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource WindowBrush}">
+
+  <Window.DataTemplates>
+    <DataTemplate DataType="vm:StartViewModel">
+      <v:StartView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:DeviceViewModel">
+      <v:DeviceView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:DownloadViewModel">
+      <v:FirmwareView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:FlashViewModel">
+      <v:FlashView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:ToolsViewModel">
+      <v:ToolsView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:PitViewModel">
+      <v:PitView />
+    </DataTemplate>
+    <DataTemplate DataType="vm:SettingsViewModel">
+      <v:SettingsView />
+    </DataTemplate>
+  </Window.DataTemplates>
+
+  <Grid ColumnDefinitions="232,*">
+
+    <!-- Sidebar: the device (the thing you work on), then the areas. -->
+    <Border Grid.Column="0" Background="{DynamicResource SidebarBrush}" Padding="12,20,12,12">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="10" Margin="10,0,10,20">
+          <Path Data="{StaticResource LogoMark}" Fill="{DynamicResource AccentBrush}" Stretch="Uniform"
+                Width="22" Height="22" VerticalAlignment="Center" />
+          <TextBlock Classes="headline" VerticalAlignment="Center" Text="SamFlashTool" />
+        </StackPanel>
+
+        <TextBlock DockPanel.Dock="Top" Classes="sectionHeader" Margin="10,0,10,6" Text="{x:Static res:Strings.SidebarDevice}" />
+        <Button DockPanel.Dock="Top" Classes="tile" Padding="12,10" Margin="0,0,0,20"
+                Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:AppPage.Device}"
+                AutomationProperties.Name="{Binding Summary.Title}">
+          <Grid ColumnDefinitions="Auto,*,Auto" DataContext="{Binding Summary}" x:DataType="vm:DeviceSummaryViewModel">
+            <Path Classes="icon" Data="{StaticResource IconDevice}" VerticalAlignment="Center" />
+            <StackPanel Grid.Column="1" Margin="10,0,8,0" VerticalAlignment="Center">
+              <TextBlock Text="{Binding Title}" FontWeight="Medium" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+              <TextBlock Classes="caption" Text="{Binding Subtitle}" ToolTip.Tip="{Binding Subtitle}"
+                         TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+            </StackPanel>
+            <Ellipse Grid.Column="2" Classes="status" VerticalAlignment="Center"
+                     Classes.ok="{Binding IsOk}" Classes.attention="{Binding IsAttention}" />
+          </Grid>
+        </Button>
+
+        <!-- Quiet hint when an update is ready; the details live in Settings. -->
+        <Button DockPanel.Dock="Bottom" Classes="accent" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                Margin="0,12,0,0" IsVisible="{Binding Updates.HasUpdate}"
+                Command="{Binding NavigateCommand}" CommandParameter="{x:Static vm:AppPage.Settings}"
+                Content="{x:Static res:Strings.UpdateSidebarHint}" />
+
+        <!-- Order must match the AppPage enum. Expert pages are hidden (not removed), so the indices stay in step. -->
+        <ListBox Classes="nav" SelectedIndex="{Binding SelectedPageIndex}">
+          <!-- A plain StackPanel: the default VirtualizingStackPanel sets IsVisible on the items itself. -->
+          <ListBox.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel />
+            </ItemsPanelTemplate>
+          </ListBox.ItemsPanel>
+          <ListBoxItem AutomationProperties.Name="{x:Static res:Strings.NavStart}">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Path Classes="icon" Data="{StaticResource IconStart}" />
+              <TextBlock Text="{x:Static res:Strings.NavStart}" VerticalAlignment="Center" />
+            </StackPanel>
+          </ListBoxItem>
+          <ListBoxItem AutomationProperties.Name="{x:Static res:Strings.NavDevice}">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Path Classes="icon" Data="{StaticResource IconDevice}" />
+              <TextBlock Text="{x:Static res:Strings.NavDevice}" VerticalAlignment="Center" />
+            </StackPanel>
+          </ListBoxItem>
+          <ListBoxItem AutomationProperties.Name="{x:Static res:Strings.NavFirmware}">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Path Classes="icon" Data="{StaticResource IconFirmware}" />
+              <TextBlock Text="{x:Static res:Strings.NavFirmware}" VerticalAlignment="Center" />
+            </StackPanel>
+          </ListBoxItem>
+          <ListBoxItem AutomationProperties.Name="{x:Static res:Strings.NavFlash}">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Path Classes="icon" Data="{StaticResource IconFlash}" />
+              <TextBlock Text="{x:Static res:Strings.NavFlash}" VerticalAlignment="Center" />
+            </StackPanel>
+          </ListBoxItem>
+          <ListBoxItem AutomationProperties.Name="{x:Static res:Strings.NavTools}">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Path Classes="icon" Data="{StaticResource IconTools}" />
+              <TextBlock Text="{x:Static res:Strings.NavTools}" VerticalAlignment="Center" />
+            </StackPanel>
+          </ListBoxItem>
+          <ListBoxItem AutomationProperties.Name="{x:Static res:Strings.NavPit}" IsVisible="{Binding IsExpert}">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Path Classes="icon" Data="{StaticResource IconPit}" />
+              <TextBlock Text="{x:Static res:Strings.NavPit}" VerticalAlignment="Center" />
+            </StackPanel>
+          </ListBoxItem>
+          <ListBoxItem AutomationProperties.Name="{x:Static res:Strings.NavSettings}">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Path Classes="icon" Data="{StaticResource IconSettings}" />
+              <TextBlock Text="{x:Static res:Strings.NavSettings}" VerticalAlignment="Center" />
+            </StackPanel>
+          </ListBoxItem>
+        </ListBox>
+      </DockPanel>
+    </Border>
+
+    <Grid Grid.Column="1" RowDefinitions="*,Auto">
+      <!-- Content: calm cross-fade between pages (dropped when Windows animations are off). -->
+      <TransitioningContentControl x:Name="PageHost" Content="{Binding CurrentPage}">
+        <TransitioningContentControl.PageTransition>
+          <CrossFade Duration="0:0:0.15" />
+        </TransitioningContentControl.PageTransition>
+      </TransitioningContentControl>
+
+      <!-- Operation panel: what runs, progress, and the log folded away under "Show details". -->
+      <Border Grid.Row="1" Background="{DynamicResource SidebarBrush}" Padding="32,14,32,14"
+              IsVisible="{Binding ShowOperation}">
+        <StackPanel Spacing="8">
+          <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+            <StackPanel VerticalAlignment="Center" Spacing="2">
+              <TextBlock Classes="headline" Text="{Binding OperationName}" Classes.danger="{Binding OperationFailed}"
+                         TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+              <TextBlock Classes="caption" Text="{Binding ProgressLabel}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"
+                         IsVisible="{Binding ProgressLabel, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            </StackPanel>
+            <ToggleButton Grid.Column="1" Classes="disclosure" IsChecked="{Binding ShowLog}" Margin="16,0,0,0"
+                          VerticalAlignment="Center" AutomationProperties.Name="{x:Static res:Strings.ShowDetails}">
+              <TextBlock Classes="secondary" Text="{x:Static res:Strings.ShowDetails}" />
+            </ToggleButton>
+            <Button Grid.Column="2" Content="{x:Static res:Strings.CommonCancel}" Margin="12,0,0,0" VerticalAlignment="Center"
+                    Command="{Binding CancelCommand}" IsVisible="{Binding IsCancellable}" />
+            <Button Grid.Column="3" Content="{x:Static res:Strings.CommonClose}" Margin="12,0,0,0" VerticalAlignment="Center"
+                    Command="{Binding CloseOperationCommand}" IsVisible="{Binding CanCloseOperation}" />
+          </Grid>
+          <ProgressBar Minimum="0" Maximum="100" Value="{Binding ProgressPercent}" IsVisible="{Binding IsBusy}"
+                       IsIndeterminate="{Binding ProgressIndeterminate}" Height="6" CornerRadius="3" />
+          <TextBlock Classes="caption" Text="{Binding ProgressDetails}"
+                     IsVisible="{Binding ProgressDetails, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+          <Panel IsVisible="{Binding ShowLog}">
+          <DockPanel Height="240" Margin="0,4,0,0" DataContext="{Binding Log}" x:DataType="vm:LogViewModel">
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
+              <CheckBox Content="{x:Static res:Strings.LogVerbose}" IsChecked="{Binding Verbose}" />
+              <Button Content="{x:Static res:Strings.LogCopy}" Command="{Binding CopyCommand}" />
+              <Button Content="{x:Static res:Strings.LogSave}" Command="{Binding SaveCommand}" />
+              <Button Content="{x:Static res:Strings.LogClear}" Command="{Binding ClearCommand}" />
+            </StackPanel>
+            <Border Classes="code" Padding="4">
+              <ListBox x:Name="LogList" ItemsSource="{Binding Lines}" Background="Transparent"
+                       FontFamily="{StaticResource MonoFont}" FontSize="12">
+                <ListBox.Styles>
+                  <Style Selector="ListBoxItem">
+                    <Setter Property="Padding" Value="8,1" />
+                    <Setter Property="MinHeight" Value="0" />
+                  </Style>
+                </ListBox.Styles>
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="x:String">
+                    <SelectableTextBlock Classes="mono" Foreground="{DynamicResource TextSecondaryBrush}"
+                                         Text="{Binding}" TextWrapping="Wrap" />
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </Border>
+          </DockPanel>
+          </Panel>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

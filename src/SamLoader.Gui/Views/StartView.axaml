@@ -1,0 +1,95 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SamLoader.Gui.ViewModels"
+             xmlns:res="using:SamLoader.Gui.Resources"
+             x:Class="SamLoader.Gui.Views.StartView"
+             x:DataType="vm:StartViewModel">
+  <!-- Task-based entry points: the device first, then the common paths; every tile names its outcome. -->
+  <ScrollViewer>
+    <StackPanel Margin="{DynamicResource PagePadding}" MaxWidth="980" HorizontalAlignment="Left" Spacing="6">
+      <TextBlock Classes="largeTitle" Text="{x:Static res:Strings.StartTitle}" />
+      <TextBlock Classes="secondary" Text="{x:Static res:Strings.StartSubtitle}" Margin="0,0,0,18" />
+
+      <!-- Without Samsung's driver there is no download mode: say so first, with the way to get it. -->
+      <Border Classes="note" Margin="0,0,0,14" IsVisible="{Binding !Main.DriverInstalled}">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="headline" Text="{x:Static res:Strings.DriverMissingTitle}" />
+            <TextBlock Text="{x:Static res:Strings.DriverMissingText}" />
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <Button Classes="accent" Content="{x:Static res:Strings.DriverOpenPage}" Command="{Binding Main.OpenDriverPageCommand}" />
+            <Button Content="{x:Static res:Strings.DriverCheckAgain}" Command="{Binding Main.CheckDriverCommand}" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- Connected device -->
+      <Border Classes="card" Margin="0,0,0,14" DataContext="{Binding Summary}" x:DataType="vm:DeviceSummaryViewModel">
+        <Grid ColumnDefinitions="Auto,*">
+          <Border Width="44" Height="44" CornerRadius="{DynamicResource RadiusM}" Background="{DynamicResource WindowBrush}"
+                  VerticalAlignment="Top" Margin="0,0,16,0">
+            <Path Classes="icon" Data="{StaticResource IconDevice}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <StackPanel Grid.Column="1" Spacing="4">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <TextBlock Classes="title" Text="{Binding Title}" VerticalAlignment="Center" />
+              <Border Classes="badge ok" IsVisible="{Binding IsOk}">
+                <TextBlock Text="{Binding Subtitle}" />
+              </Border>
+              <Border Classes="badge attention" IsVisible="{Binding IsAttention}">
+                <TextBlock Text="{Binding Subtitle}" />
+              </Border>
+            </StackPanel>
+            <TextBlock Classes="secondary" IsVisible="{Binding !HasDevice}" Text="{x:Static res:Strings.StartNoDeviceText}" />
+            <TextBlock Classes="mono" IsVisible="{Binding InstalledPda, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                       Text="{Binding InstalledPda}" />
+            <TextBlock Classes="caption" IsVisible="{Binding IsDownloadMode}" Text="{x:Static res:Strings.StartDownloadModeText}" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <UniformGrid Columns="2" ColumnSpacing="12" RowSpacing="12">
+        <Button Classes="tile" Command="{Binding UpdateFirmwareCommand}">
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+            <Path Grid.RowSpan="2" Classes="icon" Data="{StaticResource IconFirmware}" Stroke="{DynamicResource AccentBrush}"
+                  VerticalAlignment="Top" Margin="0,1,14,0" />
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+              <TextBlock Classes="headline" Text="{x:Static res:Strings.TaskUpdate}" VerticalAlignment="Center" />
+              <Border Classes="badge accent"><TextBlock Text="{x:Static res:Strings.BadgeRecommended}" /></Border>
+            </StackPanel>
+            <TextBlock Grid.Column="1" Grid.Row="1" Classes="caption" Margin="0,4,0,0" Text="{x:Static res:Strings.TaskUpdateDescription}" />
+          </Grid>
+        </Button>
+        <Button Classes="tile" Command="{Binding OpenCommand}" CommandParameter="{x:Static vm:AppPage.Firmware}">
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+            <Path Grid.RowSpan="2" Classes="icon" Data="{StaticResource IconFirmware}" VerticalAlignment="Top" Margin="0,1,14,0" />
+            <TextBlock Grid.Column="1" Classes="headline" Text="{x:Static res:Strings.TaskDownload}" />
+            <TextBlock Grid.Column="1" Grid.Row="1" Classes="caption" Margin="0,4,0,0" Text="{x:Static res:Strings.TaskDownloadDescription}" />
+          </Grid>
+        </Button>
+        <Button Classes="tile" Command="{Binding OpenCommand}" CommandParameter="{x:Static vm:AppPage.Flash}">
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+            <Path Grid.RowSpan="2" Classes="icon" Data="{StaticResource IconFlash}" VerticalAlignment="Top" Margin="0,1,14,0" />
+            <TextBlock Grid.Column="1" Classes="headline" Text="{x:Static res:Strings.TaskFlash}" />
+            <TextBlock Grid.Column="1" Grid.Row="1" Classes="caption" Margin="0,4,0,0" Text="{x:Static res:Strings.TaskFlashDescription}" />
+          </Grid>
+        </Button>
+        <Button Classes="tile" Command="{Binding OpenCommand}" CommandParameter="{x:Static vm:AppPage.Device}">
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+            <Path Grid.RowSpan="2" Classes="icon" Data="{StaticResource IconDevice}" VerticalAlignment="Top" Margin="0,1,14,0" />
+            <TextBlock Grid.Column="1" Classes="headline" Text="{x:Static res:Strings.TaskDevice}" />
+            <TextBlock Grid.Column="1" Grid.Row="1" Classes="caption" Margin="0,4,0,0" Text="{x:Static res:Strings.TaskDeviceDescription}" />
+          </Grid>
+        </Button>
+        <Button Classes="tile" Command="{Binding OpenCommand}" CommandParameter="{x:Static vm:AppPage.Tools}">
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+            <Path Grid.RowSpan="2" Classes="icon" Data="{StaticResource IconTools}" VerticalAlignment="Top" Margin="0,1,14,0" />
+            <TextBlock Grid.Column="1" Classes="headline" Text="{x:Static res:Strings.TaskCheck}" />
+            <TextBlock Grid.Column="1" Grid.Row="1" Classes="caption" Margin="0,4,0,0" Text="{x:Static res:Strings.TaskCheckDescription}" />
+          </Grid>
+        </Button>
+      </UniformGrid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

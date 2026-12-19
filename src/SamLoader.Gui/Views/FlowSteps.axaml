@@ -1,0 +1,47 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:res="using:SamLoader.Gui.Resources"
+             x:Class="SamLoader.Gui.Views.FlowSteps">
+  <!-- The four steps of the guided flow; done steps get a check, the current one the accent. -->
+  <UserControl.Styles>
+    <Style Selector="TextBlock.stepLabel">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="TextWrapping" Value="NoWrap" />
+      <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    </Style>
+    <Style Selector="TextBlock.stepLabel.done">
+      <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+    </Style>
+    <Style Selector="TextBlock.stepLabel.current">
+      <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.sep">
+      <Setter Property="Foreground" Value="{DynamicResource TextTertiaryBrush}" />
+      <Setter Property="Margin" Value="6,0" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+  </UserControl.Styles>
+  <WrapPanel x:Name="Panel" Orientation="Horizontal" ItemSpacing="4" LineSpacing="6">
+    <StackPanel Orientation="Horizontal" Spacing="8">
+      <Border x:Name="Step1" Classes="step"><TextBlock x:Name="Num1" Text="1" /></Border>
+      <TextBlock x:Name="Label1" Classes="stepLabel" Text="{x:Static res:Strings.StepDevice}" />
+      <TextBlock Classes="sep" Text="—" />
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Spacing="8">
+      <Border x:Name="Step2" Classes="step"><TextBlock x:Name="Num2" Text="2" /></Border>
+      <TextBlock x:Name="Label2" Classes="stepLabel" Text="{x:Static res:Strings.StepChoose}" />
+      <TextBlock Classes="sep" Text="—" />
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Spacing="8">
+      <Border x:Name="Step3" Classes="step"><TextBlock x:Name="Num3" Text="3" /></Border>
+      <TextBlock x:Name="Label3" Classes="stepLabel" Text="{x:Static res:Strings.StepDownload}" />
+      <TextBlock Classes="sep" Text="—" />
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Spacing="8">
+      <Border x:Name="Step4" Classes="step"><TextBlock x:Name="Num4" Text="4" /></Border>
+      <TextBlock x:Name="Label4" Classes="stepLabel" Text="{x:Static res:Strings.StepFlash}" />
+    </StackPanel>
+  </WrapPanel>
+</UserControl>

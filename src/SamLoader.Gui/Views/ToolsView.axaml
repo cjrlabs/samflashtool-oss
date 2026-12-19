@@ -1,0 +1,45 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SamLoader.Gui.ViewModels"
+             xmlns:res="using:SamLoader.Gui.Resources"
+             x:Class="SamLoader.Gui.Views.ToolsView"
+             x:DataType="vm:ToolsViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="{DynamicResource PagePadding}" MaxWidth="1040" HorizontalAlignment="Left" Spacing="18">
+      <StackPanel Spacing="4">
+        <TextBlock Classes="largeTitle" Text="{x:Static res:Strings.NavTools}" />
+        <TextBlock Classes="secondary" Text="{x:Static res:Strings.ToolsSubtitle}" />
+      </StackPanel>
+
+      <Border Classes="card">
+        <StackPanel Spacing="12">
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="2">
+              <TextBlock Classes="headline" Text="{x:Static res:Strings.Md5Title}" />
+              <TextBlock Classes="caption" Text="{x:Static res:Strings.Md5Text}" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+              <Button Content="{x:Static res:Strings.Md5AddFiles}" Command="{Binding AddMd5FilesCommand}" />
+              <Button Content="{x:Static res:Strings.Md5ClearList}" Command="{Binding ClearMd5FilesCommand}" IsVisible="{Binding HasFiles}" />
+              <Button Classes="accent" Content="{x:Static res:Strings.Md5Verify}" Command="{Binding VerifyMd5Command}" IsEnabled="{Binding HasFiles}" />
+            </StackPanel>
+          </Grid>
+          <ItemsControl ItemsSource="{Binding Md5Files}" IsVisible="{Binding HasFiles}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:Md5Row">
+                <Border Classes="inset" Margin="0,3">
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <TextBlock Classes="mono" Foreground="{DynamicResource TextPrimaryBrush}" Text="{Binding FileName}"
+                               ToolTip.Tip="{Binding Path}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Classes="secondary" Classes.ok="{Binding IsOk}" Classes.danger="{Binding IsFailed}"
+                               Text="{Binding Status}" MaxWidth="360" VerticalAlignment="Center" />
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

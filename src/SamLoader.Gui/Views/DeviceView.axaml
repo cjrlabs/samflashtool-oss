@@ -1,0 +1,109 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SamLoader.Gui.ViewModels"
+             xmlns:res="using:SamLoader.Gui.Resources"
+             x:Class="SamLoader.Gui.Views.DeviceView"
+             x:DataType="vm:DeviceViewModel">
+  <UserControl.DataTemplates>
+    <DataTemplate DataType="vm:KeyValueRow">
+      <Grid ColumnDefinitions="200,*" ColumnSpacing="12" Margin="0,3">
+        <TextBlock Classes="secondary" Text="{Binding Key}" />
+        <SelectableTextBlock Grid.Column="1" Text="{Binding Value}" TextWrapping="Wrap" />
+      </Grid>
+    </DataTemplate>
+  </UserControl.DataTemplates>
+
+  <ScrollViewer>
+    <StackPanel Margin="{DynamicResource PagePadding}" MaxWidth="1040" HorizontalAlignment="Left" Spacing="18">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+        <StackPanel Spacing="4" VerticalAlignment="Bottom">
+          <TextBlock Classes="largeTitle" Text="{Binding Summary.Title}" />
+          <TextBlock Classes="secondary" Text="{Binding Summary.Subtitle}" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom">
+          <Button Classes="accent" Content="{x:Static res:Strings.RebootTitle}" Command="{Binding RebootToDownloadCommand}"
+                  IsVisible="{Binding !Summary.IsDownloadMode}" />
+          <Button Content="{x:Static res:Strings.DeviceQueryInfo}" Command="{Binding QueryInfoCommand}"
+                  IsVisible="{Binding Summary.IsDownloadMode}" />
+          <Button Content="{x:Static res:Strings.DeviceCopyInfo}" Command="{Binding CopyInfoCommand}"
+                  IsVisible="{Binding Summary.HasDevice}" />
+        </StackPanel>
+      </Grid>
+
+      <!-- Normal boot, USB debugging -->
+      <Border Classes="card" IsVisible="{Binding Adb.HasDevice}">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="headline" Text="{x:Static res:Strings.AdbInfoTitle}" />
+          <ItemsControl ItemsSource="{Binding Adb.DeviceProperties}" />
+        </StackPanel>
+      </Border>
+
+      <!-- Download mode (DVIF) -->
+      <Border Classes="card" IsVisible="{Binding LastDownloadModeInfo, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="headline" Text="{x:Static res:Strings.DeviceInfoTitle}" />
+          <ItemsControl ItemsSource="{Binding DeviceProperties}" />
+        </StackPanel>
+      </Border>
+
+      <!-- No device: how to connect -->
+      <Border Classes="card" IsVisible="{Binding !Summary.HasDevice}">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="headline" Text="{x:Static res:Strings.DeviceConnectTitle}" />
+          <TextBlock Classes="secondary" Text="{x:Static res:Strings.DeviceConnectText}" />
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <Grid ColumnDefinitions="*,320" ColumnSpacing="24">
+          <StackPanel Spacing="8">
+            <TextBlock Classes="headline" Text="{x:Static res:Strings.DeviceManualDownloadTitle}" />
+            <TextBlock Classes="secondary" Text="{x:Static res:Strings.DownloadModeHint}" />
+          </StackPanel>
+          <StackPanel Grid.Column="1" Spacing="8">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Ellipse Classes="status" VerticalAlignment="Center" Classes.ok="{Binding Adb.IsReady}" />
+              <TextBlock Classes="caption" Text="{Binding Adb.StatusText}" VerticalAlignment="Center" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Ellipse Classes="status" VerticalAlignment="Center" Classes.ok="{Binding IsConnected}" />
+              <TextBlock Classes="caption" Text="{Binding ConnectionStatus}" VerticalAlignment="Center" />
+            </StackPanel>
+            <TextBlock Classes="caption" Text="{x:Static res:Strings.DriverHint}" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- Expert: connection and PIT -->
+      <StackPanel Spacing="8" IsVisible="{Binding Main.IsExpert}">
+        <TextBlock Classes="sectionHeader" Text="{x:Static res:Strings.SectionExpert}" />
+        <Border Classes="card">
+          <StackPanel Spacing="12">
+            <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="10">
+              <TextBlock VerticalAlignment="Center" Text="{x:Static res:Strings.MainConnectionLabel}" />
+              <ComboBox Grid.Column="1" ItemsSource="{Binding Backends}" SelectedItem="{Binding SelectedBackend}" MinWidth="240"
+                        IsEnabled="{Binding Main.IsIdle}" ToolTip.Tip="{Binding BackendDescription}" />
+              <TextBlock Grid.Row="1" VerticalAlignment="Center" Text="{x:Static res:Strings.DevicePortLabel}" IsVisible="{Binding IsVcom}" />
+              <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Spacing="6" IsVisible="{Binding IsVcom}">
+                <ComboBox ItemsSource="{Binding SerialPorts}" SelectedItem="{Binding SelectedPort}" MinWidth="240" />
+                <Button Content="⟳" Command="{Binding RefreshPortsCommand}" ToolTip.Tip="{x:Static res:Strings.MainRefreshPorts}" />
+              </StackPanel>
+              <TextBlock Grid.Row="2" Grid.Column="1" Classes="caption" Text="{Binding BackendDescription}" />
+            </Grid>
+            <Border Height="1" Background="{DynamicResource SeparatorBrush}" />
+            <TextBlock Classes="headline" Text="PIT" />
+            <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto" RowSpacing="10">
+              <TextBlock VerticalAlignment="Center" Text="{x:Static res:Strings.DeviceAfterLabel}" />
+              <ComboBox Grid.Column="1" ItemsSource="{x:Static vm:DeviceViewModel.RebootOptions}" SelectedItem="{Binding PitRebootOption}"
+                        MinWidth="240" />
+              <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <Button Content="{x:Static res:Strings.DeviceReadPit}" Command="{Binding ReadPitCommand}" />
+                <Button Content="{x:Static res:Strings.DeviceSavePit}" Command="{Binding DumpPitCommand}" />
+              </StackPanel>
+            </Grid>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

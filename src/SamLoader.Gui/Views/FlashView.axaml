@@ -1,0 +1,178 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SamLoader.Gui.ViewModels"
+             xmlns:v="using:SamLoader.Gui.Views"
+             xmlns:res="using:SamLoader.Gui.Resources"
+             x:Class="SamLoader.Gui.Views.FlashView"
+             x:DataType="vm:FlashViewModel">
+  <!-- Step 4: packages on the left, what will happen on the right; the backup checkbox is the confirmation. -->
+  <ScrollViewer>
+    <StackPanel Margin="{DynamicResource PagePadding}" MaxWidth="1100" HorizontalAlignment="Left" Spacing="18">
+      <v:FlowSteps Current="4" IsVisible="{Binding HasPackages}" />
+
+      <StackPanel Spacing="4">
+        <TextBlock Classes="largeTitle" Text="{Binding PageTitle}" />
+        <TextBlock Classes="secondary" Text="{Binding PageSubtitle}" />
+      </StackPanel>
+
+      <Border Classes="note info" IsVisible="{Binding ArchiveHint, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+          <TextBlock Text="{Binding ArchiveHint}" VerticalAlignment="Center" />
+          <Button Grid.Column="1" Content="{x:Static res:Strings.FlashExtractZip}" Command="{Binding ExtractArchiveCommand}" />
+        </Grid>
+      </Border>
+
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="18">
+        <StackPanel Spacing="18">
+          <!-- Packages -->
+          <Border Classes="card" Padding="6">
+            <StackPanel>
+              <Grid ColumnDefinitions="*,Auto" Margin="14,10,10,6">
+                <TextBlock Classes="headline" Text="{x:Static res:Strings.FlashPackagesTitle}" VerticalAlignment="Center" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+                  <Button Content="{x:Static res:Strings.FlashExtractZipShort}" Command="{Binding ExtractArchiveCommand}" />
+                  <Button Content="{x:Static res:Strings.FlashAssignFolder}" Command="{Binding AssignFolderCommand}"
+                          AutomationProperties.AutomationId="AssignFolder" />
+                  <Button Content="{x:Static res:Strings.FlashClearAll}" Command="{Binding ClearAllCommand}" IsVisible="{Binding HasPackages}" />
+                </StackPanel>
+              </Grid>
+              <TextBlock Classes="secondary" Margin="14,0,14,10" IsVisible="{Binding !HasPackages}"
+                         Text="{x:Static res:Strings.FlashEmptyText}" />
+              <ItemsControl ItemsSource="{Binding Slots}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:PackageSlot">
+                    <Grid ColumnDefinitions="Auto,84,*,Auto,Auto" ColumnSpacing="8" Margin="14,8,10,8">
+                      <CheckBox IsChecked="{Binding Enabled}" VerticalAlignment="Center" MinWidth="0"
+                                IsVisible="{Binding $parent[ItemsControl].((vm:FlashViewModel)DataContext).Main.IsExpert}"
+                                AutomationProperties.Name="{Binding Name}" />
+                      <TextBlock Grid.Column="1" FontWeight="Bold" FontSize="13" Foreground="{DynamicResource AccentBrush}"
+                                 VerticalAlignment="Center" Text="{Binding Name}" />
+                      <StackPanel Grid.Column="2" Spacing="1" VerticalAlignment="Center">
+                        <TextBlock FontWeight="Medium" Text="{Binding Description}" />
+                        <TextBlock Classes="mono" Text="{Binding DisplayFile}" ToolTip.Tip="{Binding Path}"
+                                   TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                        <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding HasStatus}" Margin="0,2,0,0">
+                          <Ellipse Classes="status" VerticalAlignment="Center" Classes.ok="{Binding IsDone}"
+                                   Classes.error="{Binding IsFailed}" Classes.attention="{Binding IsActive}" />
+                          <TextBlock Classes="caption" Text="{Binding StatusText}" VerticalAlignment="Center" />
+                        </StackPanel>
+                      </StackPanel>
+                      <Button Grid.Column="3" Content="…" VerticalAlignment="Center" ToolTip.Tip="{x:Static res:Strings.FlashChooseFile}"
+                              Command="{Binding $parent[ItemsControl].((vm:FlashViewModel)DataContext).BrowseSlotCommand}"
+                              CommandParameter="{Binding}" />
+                      <Button Grid.Column="4" Content="✕" VerticalAlignment="Center" ToolTip.Tip="{x:Static res:Strings.CommonRemove}"
+                              IsVisible="{Binding HasFile}"
+                              Command="{Binding $parent[ItemsControl].((vm:FlashViewModel)DataContext).ClearSlotCommand}"
+                              CommandParameter="{Binding}" />
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <TextBlock Classes="caption" Margin="14,6,14,10" Text="{x:Static res:Strings.FlashPackagesHint}" />
+            </StackPanel>
+          </Border>
+
+          <!-- Expert options -->
+          <StackPanel Spacing="8" IsVisible="{Binding Main.IsExpert}">
+            <TextBlock Classes="sectionHeader" Text="{x:Static res:Strings.SectionExpert}" />
+            <Border Classes="card">
+              <StackPanel Spacing="14">
+                <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="10">
+                  <TextBlock VerticalAlignment="Center" Text="{x:Static res:Strings.FlashAfterLabel}" />
+                  <ComboBox Grid.Column="1" ItemsSource="{Binding RebootOptions}" SelectedItem="{Binding RebootOption}" MinWidth="240" />
+                  <CheckBox Grid.Row="1" Grid.Column="1" Content="{x:Static res:Strings.FlashWaitForDevice}" IsChecked="{Binding WaitForDevice}" />
+                  <CheckBox Grid.Row="2" Grid.Column="1" Content="{x:Static res:Strings.FlashSkipMd5}" IsChecked="{Binding SkipMd5}" />
+                  <CheckBox Grid.Row="3" Grid.Column="1" Content="{x:Static res:Strings.FlashSkipSize}" IsChecked="{Binding SkipSizeCheck}" />
+                  <CheckBox Grid.Row="4" Grid.Column="1" IsChecked="{Binding Erase}">
+                    <TextBlock Classes="danger" Text="{x:Static res:Strings.FlashErase}" />
+                  </CheckBox>
+                  <TextBlock Grid.Row="5" VerticalAlignment="Center" Text="{x:Static res:Strings.FlashSetCsc}" />
+                  <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding SalesCode}" PlaceholderText="{x:Static res:Strings.FlashCscWatermark}"
+                           MaxLength="3" Width="140" HorizontalAlignment="Left" />
+                </Grid>
+
+                <StackPanel Spacing="6">
+                  <TextBlock Classes="headline" Text="{x:Static res:Strings.FlashPitTitle}" />
+                  <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                    <TextBox Classes="mono" Text="{Binding PitPath}" PlaceholderText="{x:Static res:Strings.FlashPitWatermark}" />
+                    <Button Grid.Column="1" Content="…" Command="{Binding BrowsePitCommand}" />
+                    <Button Grid.Column="2" Content="✕" Command="{Binding ClearPitCommand}" ToolTip.Tip="{x:Static res:Strings.CommonRemove}" />
+                  </Grid>
+                  <TextBlock Classes="caption" Text="{x:Static res:Strings.FlashPitHint}" />
+                </StackPanel>
+
+                <StackPanel Spacing="6">
+                  <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock Classes="headline" Text="{x:Static res:Strings.FlashImagesTitle}" VerticalAlignment="Center" />
+                    <Button Grid.Column="1" Content="{x:Static res:Strings.CommonAdd}" Command="{Binding AddPartitionFilesCommand}" />
+                  </Grid>
+                  <TextBlock Classes="caption" Text="{x:Static res:Strings.FlashImagesHint}" />
+                  <ItemsControl ItemsSource="{Binding Partitions}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:PartitionRow">
+                        <Grid ColumnDefinitions="170,*,Auto" ColumnSpacing="8" Margin="0,3">
+                          <TextBox Text="{Binding Partition}" PlaceholderText="{x:Static res:Strings.FlashColPartition}" />
+                          <TextBlock Grid.Column="1" Classes="mono" VerticalAlignment="Center" Text="{Binding FileName}"
+                                     ToolTip.Tip="{Binding FilePath}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                          <Button Grid.Column="2" Content="✕" ToolTip.Tip="{x:Static res:Strings.CommonRemove}"
+                                  Command="{Binding $parent[ItemsControl].((vm:FlashViewModel)DataContext).RemovePartitionCommand}"
+                                  CommandParameter="{Binding}" />
+                        </Grid>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </StackPanel>
+
+        <!-- Summary and start -->
+        <StackPanel Grid.Column="1" Width="360" Spacing="14" IsVisible="{Binding HasPackages}">
+          <Border Classes="card">
+            <StackPanel Spacing="10">
+              <TextBlock Classes="headline" Text="{x:Static res:Strings.FlashSummaryTitle}" />
+              <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="6">
+                <TextBlock Classes="secondary" Text="{x:Static res:Strings.FlashSummaryDevice}" />
+                <TextBlock Grid.Column="1" Text="{Binding Main.Summary.Title}" />
+                <TextBlock Grid.Row="1" Classes="secondary" Text="{x:Static res:Strings.FlashSummaryFrom}" />
+                <TextBlock Grid.Row="1" Grid.Column="1" Classes="mono" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}"
+                           Text="{Binding Main.Summary.InstalledPda, TargetNullValue={x:Static res:Strings.FwUnknown}}" />
+                <TextBlock Grid.Row="2" Classes="secondary" Text="{x:Static res:Strings.FlashSummaryTo}" />
+                <TextBlock Grid.Row="2" Grid.Column="1" Classes="mono" FontSize="13" Foreground="{DynamicResource TextPrimaryBrush}"
+                           Text="{Binding TargetPda, TargetNullValue={x:Static res:Strings.FwUnknown}}" />
+                <TextBlock Grid.Row="3" Classes="secondary" Text="{x:Static res:Strings.FlashSummaryData}" />
+                <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding DataText}" Classes.ok="{Binding !WipesData}" Classes.danger="{Binding WipesData}" />
+                <TextBlock Grid.Row="4" Classes="secondary" Text="{x:Static res:Strings.FlashSummaryAfter}" />
+                <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding RebootOption.Name}" />
+                <TextBlock Grid.Row="5" Classes="secondary" Text="{x:Static res:Strings.FlashSummaryPit}"
+                           IsVisible="{Binding PitText, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                <TextBlock Grid.Row="5" Grid.Column="1" Classes="danger" Text="{Binding PitText}" TextWrapping="Wrap"
+                           IsVisible="{Binding PitText, Converter={x:Static ObjectConverters.IsNotNull}}" /> 
+              </Grid>
+            </StackPanel>
+          </Border>
+
+          <Border Classes="note danger" IsVisible="{Binding CustomRomWarning}">
+            <TextBlock Text="{x:Static res:Strings.FlashCustomRomWarning}" />
+          </Border>
+          <Border Classes="note danger" IsVisible="{Binding DowngradeWarning, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <TextBlock Text="{Binding DowngradeWarning}" />
+          </Border>
+          <Border Classes="note danger" IsVisible="{Binding WipesData}">
+            <TextBlock Text="{x:Static res:Strings.FlashWipeWarning}" />
+          </Border>
+          <Border Classes="note">
+            <TextBlock Text="{x:Static res:Strings.FlashWarningShort}" />
+          </Border>
+
+          <CheckBox IsChecked="{Binding BackupConfirmed}" IsEnabled="{Binding !IsFlashing}">
+            <TextBlock Text="{x:Static res:Strings.FlashBackupConfirm}" />
+          </CheckBox>
+          <Button Classes="accent large" Content="{x:Static res:Strings.FlashStart}" Command="{Binding StartFlashCommand}" />
+          <TextBlock Classes="caption" Text="{x:Static res:Strings.FlashHint}" />
+        </StackPanel>
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

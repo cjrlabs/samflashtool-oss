@@ -1,0 +1,384 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="UpdateSourceHint" xml:space="preserve"><value>Updates come from GitHub (cjrlabs/SamFlashTool-OSS) and are only installed if they carry our signature.</value></data>
+  <data name="UpdateCurrentVersionFormat" xml:space="preserve"><value>Installed version: {0}</value></data>
+  <data name="UpdateCheckButton" xml:space="preserve"><value>Check for updates</value></data>
+  <data name="UpdateDownloadButton" xml:space="preserve"><value>Download update</value></data>
+  <data name="UpdateRestartButton" xml:space="preserve"><value>Restart now</value></data>
+  <data name="UpdateUnavailable" xml:space="preserve"><value>Updates are only available in the installed version.</value></data>
+  <data name="UpdateChecking" xml:space="preserve"><value>Checking for updates…</value></data>
+  <data name="UpdateUpToDate" xml:space="preserve"><value>SamFlashTool is up to date.</value></data>
+  <data name="UpdateAvailableFormat" xml:space="preserve"><value>Version {0} is available.</value></data>
+  <data name="UpdateDownloadingFormat" xml:space="preserve"><value>Downloading version {0}… {1} %</value></data>
+  <data name="UpdateReady" xml:space="preserve"><value>The update is ready. Restart to install it.</value></data>
+  <data name="UpdateFailedShort" xml:space="preserve"><value>The update check failed.</value></data>
+  <data name="UpdateCheckFailed" xml:space="preserve"><value>Couldn't check for updates.</value></data>
+  <data name="UpdateDownloadFailed" xml:space="preserve"><value>Couldn't download the update.</value></data>
+  <data name="UpdateSignatureFailed" xml:space="preserve"><value>The update didn't pass the signature check and was not installed.</value></data>
+  <data name="FwAndroidFormat" xml:space="preserve"><value>Android {0}</value></data>
+  <data name="FwBootloaderFormat" xml:space="preserve"><value>Bootloader {0}</value></data>
+  <data name="FwKindFeature" xml:space="preserve"><value>Feature update</value></data>
+  <data name="FwKindSecurity" xml:space="preserve"><value>Security update</value></data>
+  <data name="FwUnknown" xml:space="preserve"><value>unknown</value></data>
+  <data name="FwInfoDevice" xml:space="preserve"><value>Device</value></data>
+  <data name="FwInfoVersion" xml:space="preserve"><value>Version</value></data>
+  <data name="FwInfoAndroid" xml:space="preserve"><value>Android version</value></data>
+  <data name="FwInfoBuild" xml:space="preserve"><value>Build date</value></data>
+  <data name="FwInfoReleased" xml:space="preserve"><value>Released</value></data>
+  <data name="FwInfoKind" xml:space="preserve"><value>Type</value></data>
+  <data name="FwInfoBootloader" xml:space="preserve"><value>Bootloader revision ("bit")</value></data>
+  <data name="FwInfoSize" xml:space="preserve"><value>Download size</value></data>
+  <data name="FwInfoBootloaderHint" xml:space="preserve"><value>A device only accepts firmware with the same or a higher bootloader revision. Once a higher revision is installed, older firmware can no longer be installed.</value></data>
+  <data name="DownloadAutoExtract" xml:space="preserve"><value>Extract after download and prepare for flashing</value></data>
+  <data name="DownloadDeleteZip" xml:space="preserve"><value>Delete the ZIP file after extracting</value></data>
+  <data name="DownloadZipDeletedFormat" xml:space="preserve"><value>Deleted {0}</value></data>
+  <data name="DownloadReadyToFlashFormat" xml:space="preserve"><value>Firmware is ready on the Flash page: {0}</value></data>
+  <data name="AdbHintFormat" xml:space="preserve"><value>For a normally started device, enable USB debugging (Settings → Developer options). SamFlashTool downloads ADB once from Google (Android SDK Platform-Tools {0}); Google's terms apply.</value></data>
+  <data name="AdbStateNotInstalled" xml:space="preserve"><value>ADB is not set up yet.</value></data>
+  <data name="AdbStateInstallingFormat" xml:space="preserve"><value>Downloading ADB from Google… {0} %</value></data>
+  <data name="AdbStateStarting" xml:space="preserve"><value>Starting ADB…</value></data>
+  <data name="AdbStateNoDevice" xml:space="preserve"><value>No Android device with USB debugging connected</value></data>
+  <data name="AdbStateUnauthorized" xml:space="preserve"><value>Allow USB debugging on the device: confirm the prompt on its screen.</value></data>
+  <data name="AdbStateReadyFormat" xml:space="preserve"><value>Android device: {0}</value></data>
+  <data name="AdbStateFailedFormat" xml:space="preserve"><value>ADB is not available: {0}</value></data>
+  <data name="AdbRetryButton" xml:space="preserve"><value>Set up ADB again</value></data>
+  <data name="AdbInfoTitle" xml:space="preserve"><value>Android device (ADB)</value></data>
+  <data name="AdbPropModel" xml:space="preserve"><value>Model</value></data>
+  <data name="AdbPropCsc" xml:space="preserve"><value>CSC (region)</value></data>
+  <data name="AdbPropFirmware" xml:space="preserve"><value>Firmware (AP)</value></data>
+  <data name="AdbPropCscVersion" xml:space="preserve"><value>CSC version</value></data>
+  <data name="AdbPropBaseband" xml:space="preserve"><value>Modem (CP)</value></data>
+  <data name="AdbPropBootloader" xml:space="preserve"><value>Bootloader</value></data>
+  <data name="AdbPropBit" xml:space="preserve"><value>Bootloader revision ("bit")</value></data>
+  <data name="AdbPropAndroid" xml:space="preserve"><value>Android version</value></data>
+  <data name="AdbPropPatch" xml:space="preserve"><value>Security patch</value></data>
+  <data name="AdbPropSerial" xml:space="preserve"><value>Serial number</value></data>
+  <data name="AdbConnectedLogFormat" xml:space="preserve"><value>Android device connected: {0}</value></data>
+  <data name="DownloadUseDevice" xml:space="preserve"><value>Use connected device</value></data>
+  <data name="DownloadNoDeviceTitle" xml:space="preserve"><value>No device detected</value></data>
+  <data name="DownloadNoDeviceText" xml:space="preserve"><value>Connect the device with USB debugging enabled, or start it in download mode.</value></data>
+  <data name="DownloadFilledFromDeviceFormat" xml:space="preserve"><value>Model and region taken from the device: {0} / {1}</value></data>
+  <data name="FwInfoInstalled" xml:space="preserve"><value>Installed on the device</value></data>
+  <data name="FwDowngradeBlockedFormat" xml:space="preserve"><value>This firmware has a lower bootloader revision than the device ({0} &lt; {1}). The device will reject it.</value></data>
+  <data name="FwAlreadyInstalled" xml:space="preserve"><value>This version is already installed on the device.</value></data>
+  <data name="RebootTitle" xml:space="preserve"><value>Reboot to download mode</value></data>
+  <data name="RebootNoDeviceText" xml:space="preserve"><value>No device with USB debugging found. Enable USB debugging on the phone (Settings → Developer options → USB debugging) and connect it.
+
+Without USB debugging: switch the phone off, then hold Volume Up + Volume Down while plugging in the USB cable.
+
+Older devices can also be switched with an AT command over the Samsung modem.</value></data>
+  <data name="RebootTryAtButton" xml:space="preserve"><value>Try the AT command</value></data>
+  <data name="RebootSentFormat" xml:space="preserve"><value>{0} is restarting into download mode.</value></data>
+  <data name="AdbInstalledLogFormat" xml:space="preserve"><value>ADB {0} is set up: {1}</value></data>
+  <data name="DeviceQueryInfo" xml:space="preserve"><value>Read device info</value></data>
+  <data name="DeviceAfterLabel" xml:space="preserve"><value>Afterwards</value></data>
+  <data name="DeviceReadPit" xml:space="preserve"><value>Read and show PIT from the device</value></data>
+  <data name="DeviceSavePit" xml:space="preserve"><value>Back up PIT from the device…</value></data>
+  <data name="DeviceInfoTitle" xml:space="preserve"><value>Device info (download mode)</value></data>
+  <data name="LabelModel" xml:space="preserve"><value>Model</value></data>
+  <data name="DownloadModelWatermark" xml:space="preserve"><value>e.g. SM-S931B</value></data>
+  <data name="DownloadRegionLabel" xml:space="preserve"><value>Region / CSC</value></data>
+  <data name="DownloadRegionWatermark" xml:space="preserve"><value>e.g. EUX, DBT, XAA</value></data>
+  <data name="DownloadFetchVersions" xml:space="preserve"><value>Get available versions</value></data>
+  <data name="DownloadVersionLabel" xml:space="preserve"><value>Version (empty = latest)</value></data>
+  <data name="DownloadTargetLabel" xml:space="preserve"><value>Target folder</value></data>
+  <data name="DownloadThreadsLabel" xml:space="preserve"><value>Parallel connections</value></data>
+  <data name="DownloadForce" xml:space="preserve"><value>Discard existing file / partial download</value></data>
+  <data name="DownloadHint" xml:space="preserve"><value>Downloads are decrypted while they transfer. Interrupted downloads (.part) resume automatically on the next start.</value></data>
+  <data name="DownloadShowInExplorer" xml:space="preserve"><value>Show in Explorer</value></data>
+  <data name="DownloadVersionsTitle" xml:space="preserve"><value>Available versions</value></data>
+  <data name="FlashPackagesTitle" xml:space="preserve"><value>Firmware packages</value></data>
+  <data name="FlashExtractZip" xml:space="preserve"><value>Extract ZIP and assign</value></data>
+  <data name="FlashAssignFolder" xml:space="preserve"><value>Assign folder</value></data>
+  <data name="FlashClearAll" xml:space="preserve"><value>Clear all</value></data>
+  <data name="CommonRemove" xml:space="preserve"><value>Remove</value></data>
+  <data name="FlashPackagesHint" xml:space="preserve"><value>Packages are checked with MD5 before flashing and sent straight from the TAR archive (LZ4 included). HOME_CSC keeps user data, CSC does a clean install.</value></data>
+  <data name="FlashImagesTitle" xml:space="preserve"><value>Single images</value></data>
+  <data name="CommonAdd" xml:space="preserve"><value>Add…</value></data>
+  <data name="FlashImagesHint" xml:space="preserve"><value>Leave the partition empty to match it through the file name in the PIT (e.g. boot.img → BOOT). Or enter a partition name or ID.</value></data>
+  <data name="FlashColPartition" xml:space="preserve"><value>Partition (name/ID)</value></data>
+  <data name="FlashPitTitle" xml:space="preserve"><value>PIT (repartition)</value></data>
+  <data name="FlashPitWatermark" xml:space="preserve"><value>Optional, only when needed</value></data>
+  <data name="FlashPitHint" xml:space="preserve"><value>A PIT inside a package (e.g. CSC) is used automatically. A PIT chosen here takes precedence.</value></data>
+  <data name="FlashAfterLabel" xml:space="preserve"><value>After flashing</value></data>
+  <data name="FlashWaitForDevice" xml:space="preserve"><value>Wait for the device</value></data>
+  <data name="FlashSkipMd5" xml:space="preserve"><value>Skip MD5 check</value></data>
+  <data name="FlashSkipSize" xml:space="preserve"><value>Skip size check</value></data>
+  <data name="FlashErase" xml:space="preserve"><value>Erase USERDATA (NAND erase)</value></data>
+  <data name="FlashSetCsc" xml:space="preserve"><value>Set CSC code (optional)</value></data>
+  <data name="FlashCscWatermark" xml:space="preserve"><value>e.g. DBT</value></data>
+  <data name="FlashStart" xml:space="preserve"><value>Start flashing</value></data>
+  <data name="FlashHint" xml:space="preserve"><value>Connect the device in download mode over USB. Progress shows at the bottom of the window, details under "Show details".</value></data>
+  <data name="MainConnectionLabel" xml:space="preserve"><value>Connection</value></data>
+  <data name="MainRefreshPorts" xml:space="preserve"><value>Refresh ports</value></data>
+  <data name="CommonCancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="LogVerbose" xml:space="preserve"><value>Verbose output</value></data>
+  <data name="LogCopy" xml:space="preserve"><value>Copy</value></data>
+  <data name="LogClear" xml:space="preserve"><value>Clear</value></data>
+  <data name="PitOpen" xml:space="preserve"><value>Open PIT file…</value></data>
+  <data name="PitSaveAs" xml:space="preserve"><value>Save as .pit…</value></data>
+  <data name="PitExportText" xml:space="preserve"><value>Export as text…</value></data>
+  <data name="PitUseForFlash" xml:space="preserve"><value>Use for flashing</value></data>
+  <data name="PitFilter" xml:space="preserve"><value>Filter (name, file, ID)</value></data>
+  <data name="PitColPartition" xml:space="preserve"><value>Partition</value></data>
+  <data name="PitColType" xml:space="preserve"><value>Type</value></data>
+  <data name="PitColStorage" xml:space="preserve"><value>Storage</value></data>
+  <data name="PitColStartBlock" xml:space="preserve"><value>Start block</value></data>
+  <data name="PitColBlocks" xml:space="preserve"><value>Blocks</value></data>
+  <data name="PitColSize" xml:space="preserve"><value>Size</value></data>
+  <data name="PitColFlashFile" xml:space="preserve"><value>Flash file</value></data>
+  <data name="PitColFotaFile" xml:space="preserve"><value>FOTA file</value></data>
+  <data name="PitColAttributes" xml:space="preserve"><value>Attributes</value></data>
+  <data name="Md5Title" xml:space="preserve"><value>MD5 check (.tar.md5)</value></data>
+  <data name="Md5AddFiles" xml:space="preserve"><value>Add files…</value></data>
+  <data name="Md5ClearList" xml:space="preserve"><value>Clear list</value></data>
+  <data name="Md5Verify" xml:space="preserve"><value>Check</value></data>
+  <data name="DriverHint" xml:space="preserve"><value>The official Samsung USB driver is required. In download mode the device shows up as a COM port.</value></data>
+  <data name="DownloadModeHint" xml:space="preserve"><value>Switch the device off, then (depending on the model) hold Volume Up + Volume Down and plug in the USB cable. Confirm the warning with Volume Up.</value></data>
+  <data name="DevicePortAuto" xml:space="preserve"><value>Automatic</value></data>
+  <data name="BackendVcom" xml:space="preserve"><value>VCOM (serial port)</value></data>
+  <data name="BackendVcomDesc" xml:space="preserve"><value>Virtual COM port of the Samsung USB driver</value></data>
+  <data name="BackendMock" xml:space="preserve"><value>Simulation</value></data>
+  <data name="BackendMockDesc" xml:space="preserve"><value>Simulated device for trying things out without hardware</value></data>
+  <data name="RebootNormal" xml:space="preserve"><value>Reboot normally</value></data>
+  <data name="RebootStay" xml:space="preserve"><value>Stay in download mode</value></data>
+  <data name="RebootDownload" xml:space="preserve"><value>Reboot into download mode</value></data>
+  <data name="DeviceInDownloadModeFormat" xml:space="preserve"><value>Device in download mode: {0}</value></data>
+  <data name="DeviceNoDownloadMode" xml:space="preserve"><value>No device in download mode detected</value></data>
+  <data name="DvifStorage" xml:space="preserve"><value>Storage</value></data>
+  <data name="DvifProvisioning" xml:space="preserve"><value>Provisioning</value></data>
+  <data name="DvifTemperature" xml:space="preserve"><value>Temperature</value></data>
+  <data name="DeviceInfoLog" xml:space="preserve"><value>Device info:</value></data>
+  <data name="RebootAtSent" xml:space="preserve"><value>Command to reboot into download mode sent.</value></data>
+  <data name="DeviceReadPitOp" xml:space="preserve"><value>Read PIT from the device</value></data>
+  <data name="PitSourceDevice" xml:space="preserve"><value>Device</value></data>
+  <data name="PitSaveTitle" xml:space="preserve"><value>Save PIT</value></data>
+  <data name="FilterPit" xml:space="preserve"><value>PIT file</value></data>
+  <data name="DeviceSavePitOp" xml:space="preserve"><value>Back up PIT from the device</value></data>
+  <data name="PitSavedBytesFormat" xml:space="preserve"><value>PIT saved: {0} ({1} bytes)</value></data>
+  <data name="InputMissingTitle" xml:space="preserve"><value>Input missing</value></data>
+  <data name="InputMissingModelRegionExample" xml:space="preserve"><value>Please enter the model (e.g. SM-S931B) and region/CSC (e.g. EUX, DBT).</value></data>
+  <data name="InputMissingModelRegion" xml:space="preserve"><value>Please enter the model and region/CSC.</value></data>
+  <data name="InputMissingTarget" xml:space="preserve"><value>Please choose a target folder.</value></data>
+  <data name="DownloadFetchVersionsOp" xml:space="preserve"><value>Get firmware versions</value></data>
+  <data name="VersionBeta" xml:space="preserve"><value>Beta</value></data>
+  <data name="VersionsFoundFormat" xml:space="preserve"><value>{0} versions found for {1}/{2}. Latest: {3}</value></data>
+  <data name="PickTargetFolder" xml:space="preserve"><value>Choose target folder</value></data>
+  <data name="OpenFolderFailedFormat" xml:space="preserve"><value>Could not open the folder: {0}</value></data>
+  <data name="DownloadOp" xml:space="preserve"><value>Download firmware</value></data>
+  <data name="ConnectingToSamsung" xml:space="preserve"><value>Connecting to Samsung's server…</value></data>
+  <data name="FirmwareVersionLogFormat" xml:space="preserve"><value>Firmware version: {0}</value></data>
+  <data name="DownloadingLogFormat" xml:space="preserve"><value>Downloading {0} to {1} ({2}, {3} connections)</value></data>
+  <data name="DownloadingFormat" xml:space="preserve"><value>Downloading {0}</value></data>
+  <data name="DownloadDoneFormat" xml:space="preserve"><value>Download finished: {0}</value></data>
+  <data name="FilterFirmwarePackage" xml:space="preserve"><value>Firmware package</value></data>
+  <data name="SlotBl" xml:space="preserve"><value>Bootloader</value></data>
+  <data name="SlotAp" xml:space="preserve"><value>System (PDA)</value></data>
+  <data name="SlotCp" xml:space="preserve"><value>Modem</value></data>
+  <data name="SlotCsc" xml:space="preserve"><value>Region settings (CSC erases data, HOME_CSC keeps it)</value></data>
+  <data name="SlotUserdata" xml:space="preserve"><value>User data</value></data>
+  <data name="ArchiveDownloadedFormat" xml:space="preserve"><value>Downloaded: {0}. Prepare it with "{1}".</value></data>
+  <data name="PickPackageFormat" xml:space="preserve"><value>Choose {0} package</value></data>
+  <data name="PickPit" xml:space="preserve"><value>Choose PIT file</value></data>
+  <data name="PickImages" xml:space="preserve"><value>Choose image files</value></data>
+  <data name="FilterImages" xml:space="preserve"><value>Images</value></data>
+  <data name="PickFirmwareFolder" xml:space="preserve"><value>Choose the folder with the extracted firmware</value></data>
+  <data name="NoPackagesFoundFormat" xml:space="preserve"><value>No firmware packages (BL_/AP_/CP_/CSC_) found in {0}.</value></data>
+  <data name="PackagesAssignedFormat" xml:space="preserve"><value>{0} packages assigned from {1}</value></data>
+  <data name="CscSlotFormat" xml:space="preserve"><value>(CSC slot: {0})</value></data>
+  <data name="PickZip" xml:space="preserve"><value>Choose firmware ZIP</value></data>
+  <data name="FilterZip" xml:space="preserve"><value>ZIP archive</value></data>
+  <data name="ExtractOp" xml:space="preserve"><value>Extract firmware</value></data>
+  <data name="ExtractingFormat" xml:space="preserve"><value>Extracting {0}</value></data>
+  <data name="InvalidArchivePathFormat" xml:space="preserve"><value>Invalid path in the archive: {0}</value></data>
+  <data name="ExtractingEntryFormat" xml:space="preserve"><value>Extracting {0} ({1})</value></data>
+  <data name="ExtractedToFormat" xml:space="preserve"><value>Extracted to {0}</value></data>
+  <data name="InvalidCscTitle" xml:space="preserve"><value>Invalid CSC code</value></data>
+  <data name="InvalidCscText" xml:space="preserve"><value>The CSC code must be exactly 3 letters/digits (e.g. DBT, EUX, XAA).</value></data>
+  <data name="NothingToDoTitle" xml:space="preserve"><value>Nothing to do</value></data>
+  <data name="NothingToDoText" xml:space="preserve"><value>Please choose at least one package, image file, PIT or action.</value></data>
+  <data name="SummaryPitFormat" xml:space="preserve"><value>PIT (repartition!): {0}</value></data>
+  <data name="SummaryCscFormat" xml:space="preserve"><value>Set CSC code: {0}</value></data>
+  <data name="SummaryErase" xml:space="preserve"><value>Erase USERDATA completely (NAND erase)!</value></data>
+  <data name="SummaryAfterFormat" xml:space="preserve"><value>Afterwards: {0}</value></data>
+  <data name="FlashWipeWarning" xml:space="preserve"><value>WARNING: This selection erases all data on the device.</value></data>
+  <data name="FlashConfirmTitle" xml:space="preserve"><value>Start flashing?</value></data>
+  <data name="FlashConfirmButton" xml:space="preserve"><value>Flash now</value></data>
+  <data name="FlashOp" xml:space="preserve"><value>Flash firmware</value></data>
+  <data name="WaitingForDevice" xml:space="preserve"><value>Waiting for a device in download mode…</value></data>
+  <data name="FlashDone" xml:space="preserve"><value>Flashing finished successfully.</value></data>
+  <data name="StatusReady" xml:space="preserve"><value>Ready</value></data>
+  <data name="StartedFormat" xml:space="preserve"><value>{0} started. Backend: {1}</value></data>
+  <data name="NoteFormat" xml:space="preserve"><value>Note: {0}</value></data>
+  <data name="BusyTitle" xml:space="preserve"><value>Busy</value></data>
+  <data name="BusyText" xml:space="preserve"><value>Another operation is running. Please wait until it has finished.</value></data>
+  <data name="OpDoneFormat" xml:space="preserve"><value>{0}: done</value></data>
+  <data name="OpCancelledFormat" xml:space="preserve"><value>{0}: cancelled</value></data>
+  <data name="OpFailedFormat" xml:space="preserve"><value>{0} failed</value></data>
+  <data name="DeviceNotFoundText" xml:space="preserve"><value>No device in download mode found.
+
+Switch the device off and boot it into download mode with the volume keys and the USB cable, then choose the right backend.</value></data>
+  <data name="NetworkErrorFormat" xml:space="preserve"><value>Network error: {0}</value></data>
+  <data name="CancelRequested" xml:space="preserve"><value>Cancellation requested…</value></data>
+  <data name="EtaFormat" xml:space="preserve"><value>{0} left</value></data>
+  <data name="PitNoneLoaded" xml:space="preserve"><value>No PIT loaded. Open a file, or read it from the device on the Device page.</value></data>
+  <data name="PitHeaderFormat" xml:space="preserve"><value>Source: {0}   •   Project: {1}   •   CPU/BL: {2}   •   LU: {3}   •   {4} partitions</value></data>
+  <data name="PitLoadedFormat" xml:space="preserve"><value>PIT loaded ({0}): {1} partitions, project {2}</value></data>
+  <data name="PitOpenTitle" xml:space="preserve"><value>Open PIT file</value></data>
+  <data name="PitReadFailed" xml:space="preserve"><value>Could not read the PIT</value></data>
+  <data name="PitSavedFormat" xml:space="preserve"><value>PIT saved: {0}</value></data>
+  <data name="PitExportTitle" xml:space="preserve"><value>Export PIT as text</value></data>
+  <data name="FilterText" xml:space="preserve"><value>Text</value></data>
+  <data name="PitExportedFormat" xml:space="preserve"><value>PIT text exported: {0}</value></data>
+  <data name="PitSaveForFlashTitle" xml:space="preserve"><value>Save PIT for flashing</value></data>
+  <data name="Md5Pending" xml:space="preserve"><value>Pending</value></data>
+  <data name="PickMd5Files" xml:space="preserve"><value>Choose .tar.md5 files</value></data>
+  <data name="Md5Op" xml:space="preserve"><value>Verify MD5</value></data>
+  <data name="Md5Checking" xml:space="preserve"><value>Checking…</value></data>
+  <data name="Md5FailuresFormat" xml:space="preserve"><value>{0} file(s) failed the MD5 check.</value></data>
+  <data name="FlashingFormat" xml:space="preserve"><value>Flashing {0}</value></data>
+  <data name="FlashingLogFormat" xml:space="preserve"><value>Flashing {0} ({1})…</value></data>
+  <data name="Md5CheckingFormat" xml:space="preserve"><value>Checking MD5 of {0}</value></data>
+  <data name="Md5CheckingLogFormat" xml:space="preserve"><value>Checking the MD5 checksum of {0}…</value></data>
+  <data name="FlashedFormat" xml:space="preserve"><value>{0} flashed successfully</value></data>
+  <data name="FlashFailedFormat" xml:space="preserve"><value>Flashing {0} failed</value></data>
+  <data name="Md5OkFormat" xml:space="preserve"><value>MD5 of {0} is fine</value></data>
+  <data name="Md5FailedFormat" xml:space="preserve"><value>MD5 check of {0} failed</value></data>
+  <data name="CommonContinue" xml:space="preserve"><value>Continue</value></data>
+  <data name="SettingsLanguageTitle" xml:space="preserve"><value>Language</value></data>
+  <data name="SettingsLanguageSystemFormat" xml:space="preserve"><value>Windows setting ({0})</value></data>
+  <data name="SettingsLanguageRestart" xml:space="preserve"><value>The new language applies after a restart.</value></data>
+  <data name="BadgeBlocked" xml:space="preserve"><value>Bootloader too old</value></data>
+  <data name="BadgeInstallable" xml:space="preserve"><value>Installable</value></data>
+  <data name="BadgeInstalled" xml:space="preserve"><value>Installed</value></data>
+  <data name="BadgeLatest" xml:space="preserve"><value>Latest</value></data>
+  <data name="BadgeRecommended" xml:space="preserve"><value>Recommended</value></data>
+  <data name="BadgeRecommendedLatest" xml:space="preserve"><value>Recommended · latest version</value></data>
+  <data name="CommonChange" xml:space="preserve"><value>Change…</value></data>
+  <data name="CommonClose" xml:space="preserve"><value>Close</value></data>
+  <data name="DeviceConnectTitle" xml:space="preserve"><value>Connect a device</value></data>
+  <data name="DeviceConnectText" xml:space="preserve"><value>Either: turn on USB debugging on the phone (Settings → Developer options → USB debugging) and connect it; SamFlashTool can then restart it into download mode. Or: start the device in download mode yourself (see below).</value></data>
+  <data name="DeviceCopyInfo" xml:space="preserve"><value>Copy info</value></data>
+  <data name="DeviceManualDownloadTitle" xml:space="preserve"><value>Download mode without USB debugging</value></data>
+  <data name="DevicePortLabel" xml:space="preserve"><value>Port</value></data>
+  <data name="FilterLog" xml:space="preserve"><value>Log file</value></data>
+  <data name="FirmwareBlockedNote" xml:space="preserve"><value>The device will reject this version: its bootloader revision is lower than the one installed. Samsung does not allow downgrades.</value></data>
+  <data name="FirmwareCleanInstall" xml:space="preserve"><value>Clean install</value></data>
+  <data name="FirmwareCleanInstallText" xml:space="preserve"><value>Erases all data on the device (CSC)</value></data>
+  <data name="FirmwareDownloadAndPrepare" xml:space="preserve"><value>Download and prepare</value></data>
+  <data name="FirmwareEmptyText" xml:space="preserve"><value>Enter model and region, or connect the device and use its data. The versions come directly from Samsung's servers.</value></data>
+  <data name="FirmwareKeepData" xml:space="preserve"><value>Keep data</value></data>
+  <data name="FirmwareKeepDataText" xml:space="preserve"><value>Apps, photos and settings stay (HOME_CSC)</value></data>
+  <data name="FirmwareSubtitle" xml:space="preserve"><value>Directly from Samsung's servers. After the download the packages are extracted and assigned for flashing.</value></data>
+  <data name="FirmwareTitle" xml:space="preserve"><value>Firmware</value></data>
+  <data name="FirmwareTitleFormat" xml:space="preserve"><value>Firmware for {0}</value></data>
+  <data name="FirmwareWhenFlashing" xml:space="preserve"><value>When flashing</value></data>
+  <data name="FlashBackupConfirm" xml:space="preserve"><value>I have a backup of my important data.</value></data>
+  <data name="FlashChooseFile" xml:space="preserve"><value>Choose file…</value></data>
+  <data name="FlashDataErased" xml:space="preserve"><value>will be erased</value></data>
+  <data name="FlashDataKept" xml:space="preserve"><value>are kept</value></data>
+  <data name="FlashDataKeptNoCsc" xml:space="preserve"><value>are kept (region settings unchanged)</value></data>
+  <data name="FlashEmptyText" xml:space="preserve"><value>No firmware assigned yet. Download it on the Firmware page, or extract a firmware ZIP or choose a folder with BL/AP/CP/CSC files.</value></data>
+  <data name="FlashExtractZipShort" xml:space="preserve"><value>Extract ZIP…</value></data>
+  <data name="FlashRunningTitle" xml:space="preserve"><value>Flashing firmware…</value></data>
+  <data name="FlashRunningText" xml:space="preserve"><value>Do not unplug the cable. The device restarts by itself when it is done.</value></data>
+  <data name="FlashSlotEmpty" xml:space="preserve"><value>no file</value></data>
+  <data name="FlashSubtitle" xml:space="preserve"><value>Check the summary, then start. The device must be in download mode.</value></data>
+  <data name="FlashSummaryTitle" xml:space="preserve"><value>Summary</value></data>
+  <data name="FlashSummaryDevice" xml:space="preserve"><value>Device</value></data>
+  <data name="FlashSummaryFrom" xml:space="preserve"><value>Installed</value></data>
+  <data name="FlashSummaryTo" xml:space="preserve"><value>New</value></data>
+  <data name="FlashSummaryData" xml:space="preserve"><value>Data</value></data>
+  <data name="FlashSummaryAfter" xml:space="preserve"><value>Afterwards</value></data>
+  <data name="FlashTitle" xml:space="preserve"><value>Ready to flash</value></data>
+  <data name="FlashWarningShort" xml:space="preserve"><value>Do not unplug the USB cable and do not let the PC go to sleep while flashing. Battery at least 50 %.</value></data>
+  <data name="FwBitFormat" xml:space="preserve"><value>Bit {0}</value></data>
+  <data name="FwReleasedFormat" xml:space="preserve"><value>released {0}</value></data>
+  <data name="LogSave" xml:space="preserve"><value>Save log…</value></data>
+  <data name="LogSaveTitle" xml:space="preserve"><value>Save log</value></data>
+  <data name="Md5Text" xml:space="preserve"><value>Checks .tar.md5 packages against the checksum at their end, e.g. after copying them from another PC.</value></data>
+  <data name="NavStart" xml:space="preserve"><value>Start</value></data>
+  <data name="NavDevice" xml:space="preserve"><value>Device</value></data>
+  <data name="NavFirmware" xml:space="preserve"><value>Firmware</value></data>
+  <data name="NavFlash" xml:space="preserve"><value>Flash</value></data>
+  <data name="NavTools" xml:space="preserve"><value>Tools</value></data>
+  <data name="NavPit" xml:space="preserve"><value>PIT and partitions</value></data>
+  <data name="NavSettings" xml:space="preserve"><value>Settings</value></data>
+  <data name="SectionExpert" xml:space="preserve"><value>EXPERT</value></data>
+  <data name="SettingsConnection" xml:space="preserve"><value>DRIVER AND ADB</value></data>
+  <data name="SettingsDownloads" xml:space="preserve"><value>DOWNLOADS</value></data>
+  <data name="SettingsExpertMode" xml:space="preserve"><value>Expert mode</value></data>
+  <data name="SettingsExpertModeText" xml:space="preserve"><value>Shows PIT, single images, NAND erase, CSC change, the connection choice and skipping checks. Used wrongly, these options can make the device unusable.</value></data>
+  <data name="SettingsGeneral" xml:space="preserve"><value>GENERAL</value></data>
+  <data name="SettingsLicenses" xml:space="preserve"><value>Third-party licenses</value></data>
+  <data name="SettingsAppLicense" xml:space="preserve"><value>License (GPL-3.0)</value></data>
+  <data name="SettingsSourceCode" xml:space="preserve"><value>Source code</value></data>
+  <data name="SettingsOpenSourceText" xml:space="preserve"><value>SamFlashTool is free and open source under the GNU GPL v3.</value></data>
+  <data name="SettingsOpenDataFolder" xml:space="preserve"><value>Open data folder</value></data>
+  <data name="SettingsRestartNow" xml:space="preserve"><value>Restart now</value></data>
+  <data name="SettingsShowLog" xml:space="preserve"><value>Show log</value></data>
+  <data name="SettingsSupport" xml:space="preserve"><value>SUPPORT AND ABOUT</value></data>
+  <data name="SettingsSupportText" xml:space="preserve"><value>If something goes wrong, send the log along with your question. Each session is also saved in the log folder (the last 20).</value></data>
+  <data name="SettingsTheme" xml:space="preserve"><value>Appearance</value></data>
+  <data name="ShowDetails" xml:space="preserve"><value>Show details</value></data>
+  <data name="SidebarDevice" xml:space="preserve"><value>DEVICE</value></data>
+  <data name="StartTitle" xml:space="preserve"><value>What do you want to do?</value></data>
+  <data name="StartSubtitle" xml:space="preserve"><value>SamFlashTool downloads firmware directly from Samsung and flashes it onto your device.</value></data>
+  <data name="StartNoDeviceText" xml:space="preserve"><value>Connect the device with USB debugging enabled, or start it in download mode.</value></data>
+  <data name="StartDownloadModeText" xml:space="preserve"><value>Ready to flash. To look up the matching firmware the model and region are read from the device.</value></data>
+  <data name="StepDevice" xml:space="preserve"><value>Device</value></data>
+  <data name="StepChoose" xml:space="preserve"><value>Choose firmware</value></data>
+  <data name="StepDownload" xml:space="preserve"><value>Download and extract</value></data>
+  <data name="StepFlash" xml:space="preserve"><value>Flash</value></data>
+  <data name="SummaryAndroidDevice" xml:space="preserve"><value>Android device</value></data>
+  <data name="SummaryDownloadDevice" xml:space="preserve"><value>Device in download mode</value></data>
+  <data name="SummaryModeAdb" xml:space="preserve"><value>USB debugging</value></data>
+  <data name="SummaryModeDownload" xml:space="preserve"><value>Download mode</value></data>
+  <data name="SummaryModeUnauthorized" xml:space="preserve"><value>Allow USB debugging on the device</value></data>
+  <data name="SummaryNoDevice" xml:space="preserve"><value>No device</value></data>
+  <data name="SummaryNoDeviceHint" xml:space="preserve"><value>Connect via USB</value></data>
+  <data name="TaskUpdate" xml:space="preserve"><value>Update or reinstall firmware</value></data>
+  <data name="TaskUpdateDescription" xml:space="preserve"><value>Finds the matching firmware for the connected device, downloads it and guides you through flashing.</value></data>
+  <data name="TaskDownload" xml:space="preserve"><value>Download firmware only</value></data>
+  <data name="TaskDownloadDescription" xml:space="preserve"><value>Any model and region, e.g. to flash later or on another PC.</value></data>
+  <data name="TaskFlash" xml:space="preserve"><value>Flash existing firmware</value></data>
+  <data name="TaskFlashDescription" xml:space="preserve"><value>You already have the firmware as a ZIP or folder.</value></data>
+  <data name="TaskDevice" xml:space="preserve"><value>Device info and download mode</value></data>
+  <data name="TaskDeviceDescription" xml:space="preserve"><value>Installed software, region, bootloader; restart into download mode.</value></data>
+  <data name="TaskCheck" xml:space="preserve"><value>Check files</value></data>
+  <data name="TaskCheckDescription" xml:space="preserve"><value>Verify the checksum (MD5) of firmware packages.</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Like Windows</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Light</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Dark</value></data>
+  <data name="ToolsSubtitle" xml:space="preserve"><value>Helpers around firmware files.</value></data>
+  <data name="UpdateSidebarHint" xml:space="preserve"><value>Update available</value></data>
+  <data name="FlashEmptyTitle" xml:space="preserve"><value>Flash firmware</value></data>
+  <data name="FlashEmptySubtitle" xml:space="preserve"><value>Choose the firmware packages first. The summary and the start button follow.</value></data>
+  <data name="SettingsUpdates" xml:space="preserve"><value>UPDATES</value></data>
+  <data name="DriverMissingTitle" xml:space="preserve"><value>Samsung USB driver not found</value></data>
+  <data name="DriverMissingText" xml:space="preserve"><value>Without it Windows does not recognize the device in download mode and flashing is not possible. Install it from Samsung's website, then check again.</value></data>
+  <data name="DriverOpenPage" xml:space="preserve"><value>Open Samsung download page</value></data>
+  <data name="DriverCheckAgain" xml:space="preserve"><value>Check again</value></data>
+  <data name="DriverInstalled" xml:space="preserve"><value>Samsung USB driver installed</value></data>
+  <data name="DeviceInfoCached" xml:space="preserve"><value>The device only answers the info request before the first operation. Showing the info read when it was connected.</value></data>
+  <data name="DeviceInfoReplug" xml:space="preserve"><value>The device only answers the info request before the first operation. Unplug it and connect it again (it stays in download mode).</value></data>
+  <data name="AdbPropSoftware" xml:space="preserve"><value>Software</value></data>
+  <data name="SummaryCustomRom" xml:space="preserve"><value>Custom ROM</value></data>
+  <data name="FirmwareCustomRomNoteFormat" xml:space="preserve"><value>The device runs a custom ROM ({0}). Samsung firmware replaces it, and its data cannot be kept: choose "Clean install".</value></data>
+  <data name="FlashCustomRomWarning" xml:space="preserve"><value>The device runs a custom ROM. Its data cannot be kept: without the CSC package (clean install) the device will most likely not start.</value></data>
+  <data name="FlashSummaryPit" xml:space="preserve"><value>Partitions</value></data>
+  <data name="FlashPitFromCsc" xml:space="preserve"><value>repartitioned with the PIT from the CSC package</value></data>
+  <data name="FlashPitFromFileFormat" xml:space="preserve"><value>repartitioned with {0}</value></data>
+  <data name="SlotWaiting" xml:space="preserve"><value>Waiting</value></data>
+  <data name="SlotChecking" xml:space="preserve"><value>Checking MD5…</value></data>
+  <data name="SlotFlashing" xml:space="preserve"><value>Writing…</value></data>
+  <data name="SlotFlashingFormat" xml:space="preserve"><value>Writing {0}…</value></data>
+  <data name="SlotDone" xml:space="preserve"><value>Done</value></data>
+  <data name="SlotFailed" xml:space="preserve"><value>Failed</value></data>
+  <data name="SettingsOpenLogFolder" xml:space="preserve"><value>Open log folder</value></data>
+  <data name="SettingsDisclaimer" xml:space="preserve"><value>SamFlashTool is an independent project and is not affiliated with Samsung. Samsung and Galaxy are trademarks of Samsung Electronics Co., Ltd.</value></data>
+</root>

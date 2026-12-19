@@ -1,0 +1,166 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SamLoader.Gui.ViewModels"
+             xmlns:res="using:SamLoader.Gui.Resources"
+             x:Class="SamLoader.Gui.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel">
+  <UserControl.Styles>
+    <Style Selector="ComboBox">
+      <Setter Property="MinWidth" Value="240" />
+    </Style>
+  </UserControl.Styles>
+
+  <ScrollViewer>
+    <StackPanel Margin="{DynamicResource PagePadding}" MaxWidth="800" HorizontalAlignment="Left" Spacing="20">
+      <TextBlock Classes="largeTitle" Text="{x:Static res:Strings.NavSettings}" />
+
+      <!-- General -->
+      <StackPanel Spacing="8">
+        <TextBlock Classes="sectionHeader" Text="{x:Static res:Strings.SettingsGeneral}" />
+        <Border Classes="card">
+          <StackPanel Spacing="14">
+            <Grid ColumnDefinitions="220,*">
+              <TextBlock VerticalAlignment="Center" Text="{x:Static res:Strings.SettingsLanguageTitle}" />
+              <ComboBox Grid.Column="1" ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage}"
+                        AutomationProperties.Name="{x:Static res:Strings.SettingsLanguageTitle}" />
+            </Grid>
+            <Grid ColumnDefinitions="220,*" IsVisible="{Binding LanguageNeedsRestart}">
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12">
+                <TextBlock Classes="secondary" VerticalAlignment="Center" Text="{x:Static res:Strings.SettingsLanguageRestart}" />
+                <Button Content="{x:Static res:Strings.SettingsRestartNow}" Command="{Binding RestartCommand}" />
+              </StackPanel>
+            </Grid>
+            <Grid ColumnDefinitions="220,*">
+              <TextBlock VerticalAlignment="Center" Text="{x:Static res:Strings.SettingsTheme}" />
+              <ComboBox Grid.Column="1" ItemsSource="{Binding Themes}" SelectedItem="{Binding SelectedTheme}"
+                        AutomationProperties.Name="{x:Static res:Strings.SettingsTheme}" />
+            </Grid>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+
+      <!-- Expert mode -->
+      <StackPanel Spacing="8">
+        <TextBlock Classes="sectionHeader" Text="{x:Static res:Strings.SectionExpert}" />
+        <Border Classes="card">
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="4" Margin="0,0,16,0">
+              <TextBlock Classes="headline" Text="{x:Static res:Strings.SettingsExpertMode}" />
+              <TextBlock Classes="secondary" Text="{x:Static res:Strings.SettingsExpertModeText}" />
+            </StackPanel>
+            <ToggleSwitch Grid.Column="1" VerticalAlignment="Center" OnContent="" OffContent=""
+                          IsChecked="{Binding Main.IsExpert}"
+                          AutomationProperties.Name="{x:Static res:Strings.SettingsExpertMode}" />
+          </Grid>
+        </Border>
+      </StackPanel>
+
+      <!-- Updates -->
+      <StackPanel Spacing="8">
+        <TextBlock Classes="sectionHeader" Text="{x:Static res:Strings.SettingsUpdates}" />
+        <Border Classes="card">
+          <StackPanel Spacing="14">
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="2" VerticalAlignment="Center">
+                <TextBlock Classes="headline" Text="{Binding Updates.CurrentVersionText}" />
+                <TextBlock Classes="secondary" Text="{Binding Updates.StatusText}" />
+              </StackPanel>
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Button Content="{x:Static res:Strings.UpdateCheckButton}" Command="{Binding Updates.CheckCommand}"
+                        IsVisible="{Binding !Updates.IsUnavailable}" IsEnabled="{Binding Updates.CanCheck}" />
+                <Button Classes="accent" Content="{x:Static res:Strings.UpdateDownloadButton}" Command="{Binding Updates.DownloadCommand}"
+                        IsVisible="{Binding Updates.IsAvailable}" />
+                <Button Classes="accent" Content="{x:Static res:Strings.UpdateRestartButton}" Command="{Binding Updates.RestartCommand}"
+                        IsVisible="{Binding Updates.IsReadyToRestart}" />
+              </StackPanel>
+            </Grid>
+            <ProgressBar Maximum="100" Value="{Binding Updates.Progress}" IsVisible="{Binding Updates.IsDownloading}" />
+            <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.UpdateSourceHint}"
+                       IsVisible="{Binding !Updates.IsUnavailable}" />
+          </StackPanel>
+        </Border>
+      </StackPanel>
+
+      <!-- Downloads -->
+      <StackPanel Spacing="8">
+        <TextBlock Classes="sectionHeader" Text="{x:Static res:Strings.SettingsDownloads}" />
+        <Border Classes="card">
+          <StackPanel Spacing="14">
+            <Grid ColumnDefinitions="220,*,Auto" ColumnSpacing="8">
+              <TextBlock VerticalAlignment="Center" Text="{x:Static res:Strings.DownloadTargetLabel}" />
+              <TextBox Grid.Column="1" Classes="mono" Text="{Binding Download.OutputDirectory}"
+                       AutomationProperties.Name="{x:Static res:Strings.DownloadTargetLabel}" />
+              <Button Grid.Column="2" Content="{x:Static res:Strings.CommonChange}" Command="{Binding Download.BrowseOutputCommand}" />
+            </Grid>
+            <Grid ColumnDefinitions="220,*">
+              <StackPanel Grid.Column="1" Spacing="8">
+                <CheckBox Content="{x:Static res:Strings.DownloadAutoExtract}" IsChecked="{Binding Download.AutoExtract}" />
+                <CheckBox Content="{x:Static res:Strings.DownloadDeleteZip}" IsChecked="{Binding Download.DeleteZipAfterExtract}"
+                          IsEnabled="{Binding Download.AutoExtract}" Margin="24,0,0,0" />
+                <TextBlock Classes="caption" Text="{x:Static res:Strings.DownloadHint}" />
+              </StackPanel>
+            </Grid>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+
+      <!-- Driver and ADB -->
+      <StackPanel Spacing="8">
+        <TextBlock Classes="sectionHeader" Text="{x:Static res:Strings.SettingsConnection}" />
+        <Border Classes="card">
+          <StackPanel Spacing="12">
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="4">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Ellipse Classes="status" VerticalAlignment="Center" Classes.ok="{Binding Adb.IsReady}" />
+                  <TextBlock Text="{Binding Adb.StatusText}" VerticalAlignment="Center" />
+                </StackPanel>
+                <TextBlock Classes="caption" Text="{Binding Adb.Hint}" />
+              </StackPanel>
+              <Button Grid.Column="1" Content="{x:Static res:Strings.AdbRetryButton}" Command="{Binding Adb.RetryCommand}"
+                      IsVisible="{Binding Adb.CanRetry}" VerticalAlignment="Center" />
+            </Grid>
+            <Border Height="1" Background="{DynamicResource SeparatorBrush}" />
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="4">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Ellipse Classes="status" VerticalAlignment="Center"
+                           Classes.ok="{Binding Main.DriverInstalled}" Classes.error="{Binding !Main.DriverInstalled}" />
+                  <TextBlock Text="{x:Static res:Strings.DriverInstalled}" IsVisible="{Binding Main.DriverInstalled}" VerticalAlignment="Center" />
+                  <TextBlock Text="{x:Static res:Strings.DriverMissingTitle}" IsVisible="{Binding !Main.DriverInstalled}" VerticalAlignment="Center" />
+                </StackPanel>
+                <TextBlock Classes="caption" Text="{x:Static res:Strings.DriverHint}" />
+              </StackPanel>
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Button Content="{x:Static res:Strings.DriverOpenPage}" Command="{Binding Main.OpenDriverPageCommand}" />
+                <Button Content="{x:Static res:Strings.DriverCheckAgain}" Command="{Binding Main.CheckDriverCommand}" />
+              </StackPanel>
+            </Grid>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+
+      <!-- Support and about -->
+      <StackPanel Spacing="8">
+        <TextBlock Classes="sectionHeader" Text="{x:Static res:Strings.SettingsSupport}" />
+        <Border Classes="card">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="secondary" Text="{Binding VersionText}" />
+            <TextBlock Classes="secondary" TextWrapping="Wrap" Text="{x:Static res:Strings.SettingsOpenSourceText}" />
+            <TextBlock Classes="secondary" Text="{x:Static res:Strings.SettingsSupportText}" />
+            <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
+              <Button Content="{x:Static res:Strings.SettingsShowLog}" Command="{Binding Main.ShowLogPanelCommand}" />
+              <Button Content="{x:Static res:Strings.LogSave}" Command="{Binding ExportLogCommand}" />
+              <Button Content="{x:Static res:Strings.SettingsSourceCode}" Command="{Binding OpenSourceCodeCommand}" />
+              <Button Content="{x:Static res:Strings.SettingsAppLicense}" Command="{Binding OpenAppLicenseCommand}" />
+              <Button Content="{x:Static res:Strings.SettingsLicenses}" Command="{Binding OpenLicensesCommand}" />
+              <Button Content="{x:Static res:Strings.SettingsOpenLogFolder}" Command="{Binding OpenLogFolderCommand}" />
+              <Button Content="{x:Static res:Strings.SettingsOpenDataFolder}" Command="{Binding OpenDataFolderCommand}" />
+            </WrapPanel>
+            <TextBlock Classes="caption" TextWrapping="Wrap" Text="{x:Static res:Strings.SettingsDisclaimer}" />
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

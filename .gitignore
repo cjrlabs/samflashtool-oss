@@ -1,0 +1,16 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+.idea/
+artifacts/
+TestResults/
+publish/
+
+# macOS
+.DS_Store
+
+# Update signing key: never commit
+update-signing.key
+*.pem
